@@ -1,0 +1,11 @@
+/HANDOVER.md
+/private/
+/archive/
+/hidden/
+/site/photos/
+/site/index.html
+.wrangler/
+.claude/
+__pycache__/
+.DS_Store
+.env*
