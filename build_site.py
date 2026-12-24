@@ -1,4 +1,5 @@
 import json,os,shutil
+from PIL import Image
 import numpy as np
 D='data'
 SAME=json.load(open(D+'/same.json'))
@@ -50,6 +51,12 @@ used={p['n'] for p in out}
 for a,b,want in(('site/photos','hidden',False),('hidden','site/photos',True)):
     for f in os.listdir(a):
         if f.endswith('.webp') and (f[:-7] in used)==want: shutil.move(f'{a}/{f}',f'{b}/{f}')
-open('site/index.html','w').write(open('flow.template.html').read().replace('/*DATA*/',json.dumps(out,ensure_ascii=False,separators=(',',':'))))
+at={p['n']:p for p in out}
+bad=[n for c,g in O['hang'].items() for n in g if n not in at or at[n]['tone']!=c];assert not bad,('hang',bad)
+for n in sum(O['hang'].values(),[]):
+    f=f'site/photos/{n}-h.webp'
+    if not os.path.exists(f):
+        im=Image.open(f'site/photos/{n}-l.webp');im.thumbnail((480,480),Image.LANCZOS);im.save(f,quality=82)
+open('site/index.html','w').write(open('flow.template.html').read().replace('/*HANG*/',json.dumps(O['hang'],ensure_ascii=False,separators=(',',':'))).replace('/*DATA*/',json.dumps(out,ensure_ascii=False,separators=(',',':'))))
 print(len(out),{c:sum(p['tone']==c for p in out) for c in ORDER},'portrait',sum(p['h']>p['w'] for p in out),{k:sum(k in p['g'] for p in out) for k in [*TAGS,'人','失焦']},'none',sum(not p['g'] for p in out))
 miss=[f"{p['n']}-{z}" for p in out for z in 'sl' if not os.path.exists(f"site/photos/{p['n']}-{z}.webp")];print('missing',miss)
