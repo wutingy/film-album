@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:0 clamp(24px,4vw,64px);padding:8px var(--side);view-transition-name:head}
 h1{flex:none;margin:0 auto 0 0;line-height:0}
-h1 img{width:auto;height:72px}
+h1 img{width:auto;height:58px}
 nav{display:flex}
 nav a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none}
 nav a:hover,nav [aria-current]{color:var(--ink)}
@@ -73,7 +73,7 @@ header{flex-wrap:wrap;padding-bottom:0}
 }
 @media(max-width:600px){
 header{column-gap:9px}
-h1 img{height:56px}
+h1 img{height:48px}
 #tones{gap:9px;font-size:15px}
 main{padding-top:14px}
 #hang{padding-bottom:36px}
@@ -85,12 +85,12 @@ main{padding-top:14px}
 }
 @media(max-width:359px){
 header{column-gap:8px}
-h1 img{height:44px}
+h1 img{height:40px}
 #tones{gap:7px;font-size:14px}
 }
 ::view-transition-group(*){animation-duration:.45s}
 </style></head><body>
-<header><h1><a href="#"><img src="logo.svg" width="107" height="72" alt="Tin's Darkroom 暗房，回首頁"></a></h1><nav id="tones" aria-label="顏色"></nav><nav id="things" aria-label="內容"></nav></header>
+<header><h1><a href="#"><img src="logo.svg" width="86" height="58" alt="Tin's Darkroom 暗房，回首頁"></a></h1><nav id="tones" aria-label="顏色"></nav><nav id="things" aria-label="內容"></nav></header>
 <div id="hang" role="group" aria-label="依顏色看照片"><div id="line"></div></div>
 <main id="root"></main>
 <dialog id="view" aria-label="看大圖"><img id="vi" alt=""><div><span id="vt"></span><span><button id="vp">上一張</button><button id="vn">下一張</button><button id="vx">關閉</button></span></div></dialog>
