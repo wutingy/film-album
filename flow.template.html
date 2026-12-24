@@ -56,11 +56,11 @@ h2{font-size:20px;font-weight:400;margin:0 0 12px}
 .strip:hover::before,.strip:hover::after{background:#f0f0f0}
 @keyframes swing{0%{transform:rotate(3.2deg)}25%{transform:rotate(-2.1deg)}50%{transform:rotate(1.2deg)}75%{transform:rotate(-.5deg)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.strip{animation:none;transition:none}}
-dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:rgb(0 0 0/.78);color:var(--ink);cursor:pointer}
+dialog{border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:rgb(0 0 0/.9);color:var(--ink);cursor:pointer}
 dialog::backdrop{background:none}
 html:has(dialog[open]){overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) 64px}
-dialog img{place-self:center;width:min(100% - 2*var(--side),min(74svh,100svh - 96px)*var(--r));height:auto;cursor:default}
+dialog img{place-self:center;width:min(100% - 2*var(--side),min(85svh,100svh - 88px)*var(--r));height:auto;cursor:default}
 dialog div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--side)}
 dialog div span:last-child{display:flex;gap:20px;flex:none}
 dialog button{min-height:44px}
