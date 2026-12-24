@@ -32,7 +32,6 @@ h2{font-size:20px;font-weight:400;margin:0 0 12px}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
 .ph{display:block}
 .ph img{display:block;width:100%;height:auto;background:var(--wait)}
-.full .ph{grid-column:1/-1}
 .left .ph{grid-column:1/10}
 .right .ph{grid-column:4/-1}
 .a{align-items:end}
@@ -100,7 +99,7 @@ const $=i=>document.getElementById(i),root=$('root'),view=$('view');
 const TONES=[...new Set(P.map(p=>p.tone))],THINGS=['水','天空','夕陽','山','霧','草木','建築','人','動物','失焦'];
 const ALL='全部',NAME=document.title;
 let tone='',thing='',shown=[],at=0;
-const STEP=()=>tone===ALL?8:24,CYCLE=['solo','a','c','b','solo','b','a','c'],SIZE={a:2,b:2,c:3},WIDE=['full','right','left'];
+const STEP=()=>tone===ALL?8:24,CYCLE=['a','c','solo','b','c','a','solo','b'],SIZE={a:2,b:2,c:3},WIDE=['right','left'];
 const tall=p=>p.h>p.w;
 function rows(g,k){
   const out=[];
@@ -109,7 +108,7 @@ function rows(g,k){
     let t=CYCLE[j%CYCLE.length];
     if((SIZE[t]||1)>left)t=left===2?'a':'solo';
     const s=g.slice(i,i+=SIZE[t]||1);
-    if(t==='solo')t=tall(s[0])?(k%2?'tallr':'tall'):WIDE[k++%3];
+    if(t==='solo')t=tall(s[0])?(k%2?'tallr':'tall'):WIDE[k++%2];
     out.push({t:s.length>1&&s.some(tall)?'even':t,s});
   }
   return out;
