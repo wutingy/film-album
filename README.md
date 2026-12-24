@@ -1,4 +1,6 @@
-# 底片相簿
+# Tin's Darkroom 暗房
+
+![Tin's Darkroom](logo/preview-darkroom.png)
 
 依顏色排列的底片照片網站：https://film.wutingy.com
 

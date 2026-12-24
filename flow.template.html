@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#222222">
-<title>底片相簿</title>
+<title>Tin's Darkroom 暗房</title>
+<meta name="description" content="Tin 的底片相簿，依顏色排列。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#222;--ink:#ededed;--off:#666;--wait:#2e2e2e;--side:max(3vw,16px);--gap:clamp(10px,1.8vw,28px);--mute:#a3a3a3}
@@ -10,14 +12,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Chocolate Cla
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 header{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:0 clamp(24px,4vw,64px);padding:8px var(--side);view-transition-name:head}
-h1{font-size:22px;font-weight:400;margin:0 auto 0 0;white-space:nowrap}
+h1{flex:none;margin:0 auto 0 0;line-height:0}
+h1 img{width:auto;height:72px}
 nav{display:flex;gap:18px}
 nav button{flex:none;min-height:44px;min-width:16px;color:var(--mute)}
 nav button:hover,nav [aria-pressed=true],nav [aria-current=true]{color:var(--ink)}
 nav [aria-pressed=true],nav [aria-current=true]{text-decoration:underline;text-underline-offset:7px}
 nav button:disabled{color:var(--off);cursor:default}
 main{width:min(100% - 2*var(--side),max(640px,(100vh - 150px)*1.5));margin:auto;padding:24px 0 80px}
-section{scroll-margin-top:76px;margin-bottom:clamp(72px,12vw,180px)}
+section{scroll-margin-top:104px;margin-bottom:clamp(72px,12vw,180px)}
 h2{font-size:20px;font-weight:400;margin:0 0 12px}
 .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:var(--gap)}
 .ph{display:block}
@@ -43,20 +46,26 @@ dialog button{min-height:44px}
 @media(max-width:900px){
 header{flex-wrap:wrap;padding-bottom:0}
 #things{flex:0 0 calc(100% + 2*var(--side));margin:0 calc(var(--side)*-1);padding:0 var(--side);overflow-x:auto;scrollbar-width:none}
-section{scroll-margin-top:112px}
+section{scroll-margin-top:140px}
 }
 @media(max-width:600px){
-h1{flex:0 0 100%;padding-top:4px}
-#tones{gap:16px}
+header{column-gap:12px}
+h1 img{height:60px}
+#tones{gap:12px}
 main{padding-top:14px}
-section{scroll-margin-top:144px}
+section{scroll-margin-top:128px}
 .left .ph,.right .ph,.c .ph:first-child{grid-column:1/-1}
 .c .ph{grid-column:span 6}
 .tall .ph,.tallr .ph{grid-column:3/11}
 }
+@media(max-width:359px){
+header{column-gap:8px}
+h1 img{height:44px}
+#tones{gap:8px}
+}
 ::view-transition-group(*){animation-duration:.45s}
 </style></head><body>
-<header><h1>底片相簿</h1><nav id="tones" aria-label="跳到顏色"></nav><nav id="things" aria-label="依內容挑照片"></nav></header>
+<header><h1><img src="logo.svg" width="107" height="72" alt="Tin's Darkroom 暗房"></h1><nav id="tones" aria-label="跳到顏色"></nav><nav id="things" aria-label="依內容挑照片"></nav></header>
 <main id="root"></main>
 <dialog id="view" aria-label="看大圖"><img id="vi" alt=""><div><span id="vt"></span><span><button id="vp">上一張</button><button id="vn">下一張</button><button id="vx">關閉</button></span></div></dialog>
 <script>
